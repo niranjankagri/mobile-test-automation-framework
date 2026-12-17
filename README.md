@@ -36,7 +36,7 @@ but has not been run yet (iOS automation needs a Mac); its locators are examples
 | Build | Maven, Surefire 3.x |
 | Test runner | TestNG 7.12.0 |
 | Appium Java client | 11.0.0 |
-| Selenium support | 4.51.0 (waits, PageFactory support) |
+| Selenium support | 4.54.0 (waits, PageFactory support) |
 | Appium server | 3.x with UiAutomator2 (Android) / XCUITest (iOS) |
 | Reports | custom emailable HTML report, Extent Reports 2.41, log4j 2 |
 | App under test | Google Calculator (Android) |
@@ -54,6 +54,7 @@ resources/
     CalculatorTestSuite.xml        normal suite, platform = Android
     CalculatorTestSuite-iOS.xml    same tests, platform = iOS
     ReportDemoSuite.xml            pass + fail + skip, to show the reports
+    UnitTestSuite.xml              unit tests of the helpers, no device needed (runs in CI)
   template/
     report_template.html      HTML template of the custom emailable report
   apps/                       the app under test (not in git: calculator.apk, .app, .ipa)
@@ -80,12 +81,19 @@ src/main/java/com/mobile/automation/
 src/test/java/com/mobile/automation/tests/
   CalculatorTest.java         2 + 4 = 6, runs on Android and iOS
   ReportDemoTest.java         fails and skips on purpose (report demo only)
+  UtilTest.java               unit tests of util/Util (no device)
 docs/images/                  report screenshots used below
 ```
 
 ## Test case
 
 The test starts with its case ID (`tc101_testCal`, description `[TC-101] 2 + 4 = shows 6`); the case is written out for a manual run in [docs/manual-test-cases.md](docs/manual-test-cases.md).
+
+The helpers in `util/Util.java` have unit tests (`UtilTest`). They need no Appium server and no device:
+
+```
+mvn test -Dsurefire.suiteXmlFiles=resources/suites/UnitTestSuite.xml
+```
 
 ## How a test run works
 
@@ -295,10 +303,10 @@ retried test. The reports then look like the screenshots above.
 
 ## Known limitations
 
-- **CI compiles, it does not run the suite:** the tests need Google's Calculator APK, which is not in
-  the repository and may not be redistributed, so GitHub Actions (`.github/workflows/build.yml`) only
-  compiles the framework and the tests. The Android suite runs locally on an emulator. `main` is
-  protected by a ruleset: every change goes through a pull request, and the compile job must pass first.
+- **CI does not run the device suite:** it needs Google's Calculator APK, which is not in
+  the repository and may not be redistributed, so GitHub Actions (`.github/workflows/build.yml`)
+  compiles the framework and the tests and runs only the unit tests of the helpers. The Android suite
+  runs locally on an emulator. `main` is protected by a ruleset: every change goes through a pull request, and the compile job must pass first.
   The compile job also runs every Sunday at 23:45 UTC, and Dependabot proposes dependency and
   GitHub Actions updates once a month (minor and patch grouped, major versions separately).
 - **iOS has not been run yet** (it needs a Mac). Session settings, page objects and suite are in place;
