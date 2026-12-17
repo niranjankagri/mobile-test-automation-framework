@@ -1,6 +1,7 @@
-# Compiles the framework and its tests on every push and pull request to main. The suite itself
-# is not run here: it tests Google's Calculator app, whose APK is not in this repository and may
-# not be redistributed, so CI cannot install it on an emulator (see README, Known limitations).
+# Compiles the framework and its tests and runs the unit tests of the helpers on every push and
+# pull request to main. The device suite is not run here: it tests Google's Calculator app, whose
+# APK is not in this repository and may not be redistributed, so CI cannot install it on an
+# emulator (see README, Known limitations).
 name: Build
 
 on:
@@ -39,3 +40,7 @@ jobs:
 
       - name: Compile main and test code
         run: mvn -B test-compile
+
+      # Plain Java tests of util/Util: no Appium server, no device
+      - name: Run the unit tests
+        run: mvn -B test -Dsurefire.suiteXmlFiles=resources/suites/UnitTestSuite.xml

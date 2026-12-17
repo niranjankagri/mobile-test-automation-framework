@@ -191,15 +191,21 @@ public class Util {
 
 
     /**
-     * Makes a unique Gmail address from an existing one with a "+tag"
-     * (name@gmail.com becomes name+zabc...@gmail.com; mails still reach name@gmail.com).
+     * Makes a unique address from an existing one with a "+tag" (name@gmail.com becomes
+     * name+zabc...@gmail.com). Gmail, Outlook and many other providers still deliver the mail
+     * to the original mailbox.
      *
-     * @param email a Gmail address
+     * @param email the address to start from, on any domain
      * @return the unique address
+     * @throws IllegalArgumentException when the text has no name or no domain around the "@"
      */
     public static String generateUniqueEmail(String email) {
-        String generatedEmail = email.replace("@gmail.com", "+"  + getUniqueName() + "@gmail.com");
-        return generatedEmail;
+        // The last "@" separates the name from the domain
+        int at = email.lastIndexOf('@');
+        if (at < 1 || at == email.length() - 1) {
+            throw new IllegalArgumentException("Not an email address: " + email);
+        }
+        return email.substring(0, at) + "+" + getUniqueName() + email.substring(at);
     }
 
    /**

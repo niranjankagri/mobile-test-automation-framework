@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<!--
+  Unit tests of the framework's own helpers. No Appium server and no device needed, so CI runs
+  this suite on every pull request. Run:
+    mvn test -Dsurefire.suiteXmlFiles=resources/suites/UnitTestSuite.xml
+  TestListener is left out on purpose: it reports on device sessions and takes screenshots.
+-->
+<suite name="UnitTests">
+    <test name="UnitTests">
+        <classes>
+            <class name="com.mobile.automation.tests.UtilTest" />
+        </classes>
+    </test>
+</suite>
