@@ -18,18 +18,18 @@
 		<dependency>
 			<groupId>io.appium</groupId>
 			<artifactId>java-client</artifactId>
-			<version>11.0.0</version>
+			<version>11.1.0</version>
 		</dependency>
 		<!-- Selenium waits, Select and PageFactory; the Appium client no longer brings this module -->
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-support</artifactId>
-			<version>4.54.0</version>
+			<version>4.55.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.testng</groupId>
 			<artifactId>testng</artifactId>
-			<version>7.12.0</version>
+			<version>7.13.0</version>
 		</dependency>
 		<!-- Logging; 2.9.0 was affected by Log4Shell (CVE-2021-44228) -->
 		<dependency>
